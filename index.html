@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Color Shift</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="game-wrapper">
+        <canvas id="gameCanvas" width="400" height="720"></canvas>
+        <div class="drag-arrows">◀ ▶</div>
+        <div class="fw-warning" id="fwWarning">⚡ FULL WIDTH ⚡</div>
+
+        <div id="hud">
+            <div id="score-display">
+                <span class="score-label">SCORE</span>
+                <span class="score-value" id="scoreText">0</span>
+            </div>
+            <div id="high-score">
+                <span class="hs-label">★ BEST</span>
+                <span id="highScoreText">0</span>
+            </div>
+            <div id="color-indicator">
+                <div class="dot" id="colorDot" style="background:#ff4757;"></div>
+                <span class="label" id="colorLabel">RED</span>
+                <span class="hint">TAP · DRAG</span>
+            </div>
+        </div>
+
+        <div id="power-btn">
+            <span class="power-icon">⚡</span>
+            <span class="count" id="powerCount">0</span>
+        </div>
+
+        <div id="effect-indicator">
+            <div class="effect-badge" id="shieldBadge"><span>🛡️</span><span>Shield</span><span class="timer" id="shieldTimer"></span></div>
+            <div class="effect-badge" id="slowBadge"><span>🐢</span><span>Slow</span><span class="timer" id="slowTimer"></span></div>
+            <div class="effect-badge" id="boostBadge"><span>⭐</span><span>Boost</span><span class="timer" id="boostTimer"></span></div>
+        </div>
+
+        <div class="overlay active" id="menuOverlay">
+            <div class="overlay-title"><span class="highlight">✦</span> COLOR <span class="highlight">SHIFT</span></div>
+            <div class="overlay-sub">power-ups · phases · survive</div>
+            <button class="btn" id="startBtn">▶ PLAY</button>
+            <div class="instructions">
+                <kbd>Drag</kbd> move · <kbd>Tap</kbd> shift color<br />
+                <span>⚡ Collect power-ups, use with the ⚡ button!</span>
+            </div>
+        </div>
+
+        <div class="overlay hidden" id="gameOverOverlay">
+            <div class="overlay-title" style="font-size:clamp(32px,9vw,52px);">💥 GAME <span class="highlight">OVER</span></div>
+            <div class="overlay-score">Score: <span id="finalScore">0</span></div>
+            <div class="overlay-hs">🏆 Best: <span id="finalHighScore">0</span></div>
+            <button class="btn" id="restartBtn">↻ RETRY</button>
+            <button class="btn btn-secondary" id="menuBtn">☰ MENU</button>
+        </div>
+
+        <div class="crazy-badge">CRAZY</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
